@@ -1,12 +1,8 @@
-# Advanced Neural Studio
+## Advanced Neural Studio
 
-Advanced Neural Studio, PyTorch üzerinde eğitim yapabilen modüler bir Transformer dil modeli
-projesidir. Bu depo; karakter, kelime ve Hugging Face tokenizers desteğiyle metin hazırlama,
-RoPE konum kodlaması, flash/scaled-dot-product dikkat mekanizması, karışımlı hassasiyet,
-gradient accumulation, dağıtık eğitim, checkpointing, metrik izleme ve üretim biçiminde metin
-üretimi sağlar.
+Advanced Neural Studio is a modular Transformer language model project built on top of PyTorch. This repository provides text preprocessing with character-level, word-level, and Hugging Face tokenizers support, RoPE positional encoding, flash/scaled-dot-product attention, mixed precision training, gradient accumulation, distributed training, checkpointing, metric tracking, and production-style text generation. 【1-01f449】
 
-## Kurulum
+### Installation
 
 ```bash
 python -m venv .venv
@@ -14,29 +10,29 @@ python -m venv .venv
 pip install -e ".[dev]"
 ```
 
-## Tokenizer eğitme
+### Train a Tokenizer
 
 ```bash
 ans-tokenizer --input data/corpus.txt --output artifacts/tokenizer.json --vocab-size 8000
 ```
 
-## Eğitim
+### Training
 
 ```bash
 ans-train --config configs/small.yaml
 ```
 
-## Metin üretimi
+### Generate Text
 
 ```bash
-ans-generate --checkpoint artifacts/checkpoints/best.pt --prompt "Geçmiş ve gelecek"
+ans-generate --checkpoint artifacts/checkpoints/best.pt --prompt "Past and Future"
 ```
 
-## Proje yapısı
+### Project Structure
 
-- `src/advanced_ai/model/`: Transformer mimarisi, dikkat ve kayıp fonksiyonları
-- `src/advanced_ai/data/`: metin hazırlama ve veri setleri
-- `src/advanced_ai/training/`: eğitim döngüsü, scheduler ve checkpoint yönetimi
-- `src/advanced_ai/cli/`: komut satırı araçları
-- `src/advanced_ai/evaluation/`: metrikler
-- `configs/`: eğitim profilleri
+- `src/advanced_ai/model/` - Transformer architecture, attention mechanisms, and loss functions
+- `src/advanced_ai/data/` - Text preprocessing and datasets
+- `src/advanced_ai/training/` - Training loop, scheduler, and checkpoint management
+- `src/advanced_ai/cli/` - Command-line tools
+- `src/advanced_ai/evaluation/` - Evaluation metrics
+- `configs/` - Training configurations and profiles

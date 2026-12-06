@@ -1,0 +1,4 @@
+[console_scripts]
+ans-generate = advanced_ai.cli.generate:main
+ans-tokenizer = advanced_ai.cli.tokenizer:main
+ans-train = advanced_ai.cli.train:main

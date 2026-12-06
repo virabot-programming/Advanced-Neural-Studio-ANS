@@ -1,0 +1,61 @@
+Metadata-Version: 2.4
+Name: advanced-neural-studio
+Version: 1.0.0
+Summary: A modular PyTorch transformer, training, and inference framework
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: torch>=2.1
+Requires-Dist: numpy>=1.24
+Requires-Dist: tokenizers>=0.15
+Requires-Dist: safetensors>=0.4
+Requires-Dist: tqdm>=4.66
+Requires-Dist: pyyaml>=6.0
+Requires-Dist: rich>=13.7
+Provides-Extra: test
+Requires-Dist: pytest>=8.0; extra == "test"
+Provides-Extra: dev
+Requires-Dist: pytest>=8.0; extra == "dev"
+Requires-Dist: ruff>=0.6; extra == "dev"
+
+# Advanced Neural Studio
+
+Advanced Neural Studio, PyTorch üzerinde eğitim yapabilen modüler bir Transformer dil modeli
+projesidir. Bu depo; karakter, kelime ve Hugging Face tokenizers desteğiyle metin hazırlama,
+RoPE konum kodlaması, flash/scaled-dot-product dikkat mekanizması, karışımlı hassasiyet,
+gradient accumulation, dağıtık eğitim, checkpointing, metrik izleme ve üretim biçiminde metin
+üretimi sağlar.
+
+## Kurulum
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate
+pip install -e ".[dev]"
+```
+
+## Tokenizer eğitme
+
+```bash
+ans-tokenizer --input data/corpus.txt --output artifacts/tokenizer.json --vocab-size 8000
+```
+
+## Eğitim
+
+```bash
+ans-train --config configs/small.yaml
+```
+
+## Metin üretimi
+
+```bash
+ans-generate --checkpoint artifacts/checkpoints/best.pt --prompt "Geçmiş ve gelecek"
+```
+
+## Proje yapısı
+
+- `src/advanced_ai/model/`: Transformer mimarisi, dikkat ve kayıp fonksiyonları
+- `src/advanced_ai/data/`: metin hazırlama ve veri setleri
+- `src/advanced_ai/training/`: eğitim döngüsü, scheduler ve checkpoint yönetimi
+- `src/advanced_ai/cli/`: komut satırı araçları
+- `src/advanced_ai/evaluation/`: metrikler
+- `configs/`: eğitim profilleri
